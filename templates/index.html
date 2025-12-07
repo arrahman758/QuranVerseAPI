@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ surah_name_arabic }} | {{ surah_name_english }}</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.8;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            text-align: center;
+            color: #777;
+            font-size: 1.2em;
+            margin-top: 5px;
+        }
+        .ayah {
+            font-size: 28px;
+            text-align: right;
+            direction: rtl;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .ayah span {
+            font-size: 16px;
+            color: #777;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ surah_name_arabic }}</h1>
+        
+        <h2>{{ surah_name_english }}</h2>
+
+        {% for ayah in ayahs %}
+            <p class="ayah">
+                {{ ayah.text }} 
+                <span>({{ ayah.number }})</span>
+            </p>
+        {% endfor %}
+        
+        {% if not ayahs %}
+            <p style="text-align: center; color: red;">آیت کا کوئی متن دستیاب نہیں ہے۔</p>
+        {% endif %}
+    </div>
+</body>
+</html>
