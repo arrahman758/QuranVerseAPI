@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Query
 from fastapi.templating import Jinja2Templates
 import requests
 
@@ -56,3 +56,27 @@ def get_ayah(request: Request, surah_number: int, ayah_number: int):
             )
 
     return {"error": f"Ayah {ayah_number} in Surah {surah_number} not found"}
+
+@app.get("/")
+def home(request: Request):
+    return templates.TemplateResponse(
+        "search.html", 
+        {"request": request, "error": None}
+    )
+
+@app.get("/search")
+def search_handler(
+    request: Request,
+    surah_number: int = None,
+    ayah_number: int = 0   
+):
+    if surah_number and ayah_number == 0:
+        return get_surah(request, surah_number)
+
+    if surah_number and ayah_number > 0:
+        return get_ayah(request, surah_number, ayah_number)
+
+    return templates.TemplateResponse(
+        "search.html",
+        {"request": request, "error": "براہ کرم سورۃ نمبر یا سورۃ اور آیت نمبر دونوں درج کریں۔"}
+    )
